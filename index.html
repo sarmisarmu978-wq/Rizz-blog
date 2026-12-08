@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f5f7" />
+  <title>Rizz — Personal Blog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar glass">
+    <a class="brand" href="#"><span class="brand-mark">R</span><span>rizz<span class="brand-dot">.</span></span></a>
+    <div class="top-actions">
+      <span id="roleBadge" class="role-badge">VISITOR</span>
+      <button id="adminButton" class="icon-button" aria-label="Admin panel" title="Admin panel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.6-2.9 8.2-7 10-4.1-1.8-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> PERSONAL SPACE · EST. 2026</div>
+      <h1>A place for<br><span>your thoughts.</span></h1>
+      <p class="hero-copy">Cerita, ide, dan hal-hal kecil yang layak dibagikan.</p>
+      <div class="hero-meta"><span id="postCount">0 POSTS</span><i></i><span>OPEN TO EVERYONE</span></div>
+    </section>
+
+    <section class="feed-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE JOURNAL</p><h2>Latest stories</h2></div>
+        <span class="sort-label">NEWEST FIRST ↗</span>
+      </div>
+      <div id="feed" class="feed">
+        <div class="empty-state glass"><div class="empty-icon">✳</div><h3>Belum ada cerita.</h3><p>Postingan baru akan muncul di sini.</p></div>
+      </div>
+    </section>
+    <footer><span>RIZZ © 2026</span><span>MADE TO SHARE THOUGHTS</span></footer>
+  </main>
+
+  <div id="adminModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="true"></div>
+    <section class="admin-panel glass">
+      <div class="panel-head"><div><p class="eyebrow">CONTROL ROOM</p><h2 id="panelTitle">Admin access</h2></div><button class="close-button" data-close="true" aria-label="Tutup">×</button></div>
+      <div id="claimNotice" class="notice hidden"></div>
+      <div id="editor" class="hidden">
+        <p class="panel-description">Buat postingan baru. Kamu bisa menggabungkan foto, teks, dan tombol link dalam satu konten.</p>
+        <form id="postForm">
+          <label for="postTitle">Judul <span>(opsional)</span></label>
+          <input id="postTitle" maxlength="120" placeholder="Judul postingan..." />
+          <label for="postText">Teks</label>
+          <textarea id="postText" rows="5" maxlength="12000" placeholder="Tulis sesuatu..."></textarea>
+          <div class="field-row">
+            <div class="field-grow"><label for="postImage">Foto <span>(opsional)</span></label><input id="postImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field-grow"><label for="linkLabel">Nama tombol <span>(opsional)</span></label><input id="linkLabel" maxlength="50" placeholder="Kunjungi website" /></div>
+            <div class="field-grow"><label for="linkUrl">URL tujuan</label><input id="linkUrl" type="url" placeholder="https://example.com" /></div>
+          </div>
+          <div id="formError" class="form-error"></div>
+          <button id="publishButton" class="primary-button" type="submit">Publish post <span>↗</span></button>
+        </form>
+        <div class="admin-divider"></div>
+        <div class="manage-head"><div><h3>Manage posts</h3><p>Hapus postingan yang tidak diperlukan.</p></div></div>
+        <div id="manageList" class="manage-list"></div>
+      </div>
+      <div id="visitorNotice" class="hidden">
+        <p class="panel-description">Panel ini hanya tersedia untuk pemilik Rizz.</p>
+        <div class="notice">Kepemilikan website sudah diklaim. Akun pengunjung tidak memiliki akses admin.</div>
+      </div>
+      <div id="loadingPanel" class="loading-line">Memeriksa akses...</div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
